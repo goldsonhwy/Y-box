@@ -104,6 +104,7 @@ import moe.matsuri.nb4a.Protocols
 import moe.matsuri.nb4a.Protocols.getProtocolColor
 import moe.matsuri.nb4a.proxy.anytls.AnyTLSSettingsActivity
 import moe.matsuri.nb4a.proxy.config.ConfigSettingActivity
+import moe.matsuri.nb4a.proxy.otter.OtterSettingsActivity
 import moe.matsuri.nb4a.proxy.shadowtls.ShadowTLSSettingsActivity
 import moe.matsuri.nb4a.ui.ConnectionTestNotification
 import okhttp3.internal.closeQuietly
@@ -411,6 +412,10 @@ class ConfigurationFragment @JvmOverloads constructor(
 
             R.id.action_new_naive -> {
                 startActivity(Intent(requireActivity(), NaiveSettingsActivity::class.java))
+            }
+
+            R.id.action_new_otter -> {
+                startActivity(Intent(requireActivity(), OtterSettingsActivity::class.java))
             }
 
             R.id.action_new_hysteria -> {

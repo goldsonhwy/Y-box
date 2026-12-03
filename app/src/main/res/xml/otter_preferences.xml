@@ -1,0 +1,33 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <EditTextPreference
+        app:icon="@drawable/ic_social_emoji_symbols"
+        app:key="profileName"
+        app:title="@string/profile_name"
+        app:useSimpleSummaryProvider="true" />
+
+    <PreferenceCategory app:title="@string/proxy_cat">
+
+        <EditTextPreference
+            app:dialogMessage="@string/otter_node_link_summary"
+            app:icon="@drawable/ic_hardware_router"
+            app:key="serverOtterLink"
+            app:title="@string/otter_node_link"
+            app:useSimpleSummaryProvider="true" />
+
+        <Preference
+            app:icon="@drawable/ic_baseline_import_contacts_24"
+            app:key="otterImportClipboard"
+            app:summary="@string/otter_import_clipboard_summary"
+            app:title="@string/otter_import_clipboard" />
+
+        <SwitchPreference
+            app:icon="@drawable/ic_baseline_layers_24"
+            app:key="serverOtterDisableQuic"
+            app:summary="@string/otter_disable_quic_summary"
+            app:title="@string/otter_disable_quic" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

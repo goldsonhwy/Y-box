@@ -14,6 +14,7 @@ import io.nekohasekai.sagernet.fmt.mieru.MieruBean
 import io.nekohasekai.sagernet.fmt.mieru.buildMieruConfig
 import io.nekohasekai.sagernet.fmt.naive.NaiveBean
 import io.nekohasekai.sagernet.fmt.naive.buildNaiveConfig
+import moe.matsuri.nb4a.proxy.otter.OtterBean
 import io.nekohasekai.sagernet.fmt.trojan_go.TrojanGoBean
 import io.nekohasekai.sagernet.fmt.trojan_go.buildTrojanGoConfig
 import io.nekohasekai.sagernet.ktx.*
@@ -70,6 +71,12 @@ abstract class BoxInstance(
                     is NaiveBean -> {
                         initPlugin("naive-plugin")
                         pluginConfigs[port] = profile.type to bean.buildNaiveConfig(port)
+                    }
+
+                    is OtterBean -> {
+                        initPlugin("otter-plugin")
+                        // the client binary parses the node link itself (import + run)
+                        pluginConfigs[port] = profile.type to bean.link
                     }
 
                     is HysteriaBean -> {
@@ -191,6 +198,36 @@ abstract class BoxInstance(
 
                         if (bean.protocol == HysteriaBean.PROTOCOL_FAKETCP) {
                             commands.addAll(0, listOf("su", "-c"))
+                        }
+
+                        processes.start(commands)
+                    }
+
+                    bean is OtterBean -> {
+                        val configFile = File(
+                            cacheDir, "otter_" + SystemClock.elapsedRealtime() + ".toml"
+                        )
+                        configFile.parentFile?.mkdirs()
+                        cacheFiles.add(configFile)
+                        // the client pins the server certificate next to the config
+                        cacheFiles.add(
+                            File(configFile.parentFile, configFile.nameWithoutExtension + ".crt")
+                        )
+
+                        // `connect` imports the node link (pinning the server
+                        // certificate next to the config) and starts the client,
+                        // which exposes a mixed SOCKS5/HTTP proxy on 127.0.0.1:port.
+                        val commands = mutableListOf(
+                            initPlugin("otter-plugin").path,
+                            "connect",
+                            bean.link,
+                            "-o",
+                            configFile.absolutePath,
+                            "--socks",
+                            "127.0.0.1:$port",
+                        )
+                        if (bean.disableQuic) {
+                            commands.add("--disable-quic")
                         }
 
                         processes.start(commands)

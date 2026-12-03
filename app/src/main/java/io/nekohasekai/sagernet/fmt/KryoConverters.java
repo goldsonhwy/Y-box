@@ -29,6 +29,7 @@ import io.nekohasekai.sagernet.ktx.KryosKt;
 import io.nekohasekai.sagernet.ktx.Logs;
 import moe.matsuri.nb4a.proxy.config.ConfigBean;
 import moe.matsuri.nb4a.proxy.neko.NekoBean;
+import moe.matsuri.nb4a.proxy.otter.OtterBean;
 import moe.matsuri.nb4a.utils.JavaUtil;
 
 public class KryoConverters {
@@ -151,8 +152,13 @@ public class KryoConverters {
 
 
     @TypeConverter
-    public static ChainBean chainDeserialize(byte[] bytes) {
+    public static OtterBean otterDeserialize(byte[] bytes) {
         if (JavaUtil.isEmpty(bytes)) return null;
+        return deserialize(new OtterBean(), bytes);
+    }
+
+    @TypeConverter
+    public static ChainBean chainDeserialize(byte[] bytes) {        if (JavaUtil.isEmpty(bytes)) return null;
         return deserialize(new ChainBean(), bytes);
     }
 

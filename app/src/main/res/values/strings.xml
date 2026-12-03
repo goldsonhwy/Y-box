@@ -219,6 +219,13 @@
     <string name="action_mieru" translatable="false">Mieru</string>
     <string name="action_naive" translatable="false">Naïve</string>
     <string name="action_anytls" translatable="false">AnyTLS</string>
+    <string name="action_otter" translatable="false">Otter</string>
+    <string name="otter_node_link">Node link</string>
+    <string name="otter_node_link_summary">Paste the otter:// link printed by otter-server setup.</string>
+    <string name="otter_import_clipboard">Import from clipboard</string>
+    <string name="otter_import_clipboard_summary">Fill the node link from the clipboard</string>
+    <string name="otter_disable_quic">TCP/TLS only</string>
+    <string name="otter_disable_quic_summary">Disable the QUIC carrier when UDP is blocked</string>
     <string name="action_hysteria" translatable="false">Hysteria</string>
     <string name="action_ssh" translatable="false">SSH</string>
     <string name="action_wireguard" translatable="false">WireGuard</string>

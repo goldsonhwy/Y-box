@@ -170,10 +170,8 @@ fun Project.setupApp() {
             reset()
             isEnable = true
             isUniversalApk = false
-            include("armeabi-v7a")
+            // Otter build: only ship arm64-v8a (libcore.aar + libotter.so are arm64 only)
             include("arm64-v8a")
-            include("x86")
-            include("x86_64")
         }
 
         flavorDimensions += "vendor"

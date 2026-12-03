@@ -211,6 +211,8 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var serverProtocolInt by profileCacheStore.stringToInt(Key.SERVER_PROTOCOL)
     var serverPrivateKey by profileCacheStore.string(Key.SERVER_PRIVATE_KEY)
     var serverInsecureConcurrency by profileCacheStore.stringToInt(Key.SERVER_INSECURE_CONCURRENCY)
+    var serverOtterLink by profileCacheStore.string(Key.SERVER_OTTER_LINK)
+    var serverOtterDisableQuic by profileCacheStore.boolean(Key.SERVER_OTTER_DISABLE_QUIC)
 
     var serverUDPRelayMode by profileCacheStore.string(Key.SERVER_UDP_RELAY_MODE)
     var serverCongestionController by profileCacheStore.string(Key.SERVER_CONGESTION_CONTROLLER)

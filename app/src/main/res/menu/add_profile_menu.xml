@@ -64,6 +64,9 @@
                         android:id="@+id/action_new_anytls"
                         android:title="@string/action_anytls" />
                     <item
+                        android:id="@+id/action_new_otter"
+                        android:title="@string/action_otter" />
+                    <item
                         android:id="@+id/action_new_ssh"
                         android:title="@string/action_ssh" />
                     <item
