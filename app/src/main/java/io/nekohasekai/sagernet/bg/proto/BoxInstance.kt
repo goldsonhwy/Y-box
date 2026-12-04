@@ -15,6 +15,7 @@ import io.nekohasekai.sagernet.fmt.mieru.buildMieruConfig
 import io.nekohasekai.sagernet.fmt.naive.NaiveBean
 import io.nekohasekai.sagernet.fmt.naive.buildNaiveConfig
 import moe.matsuri.nb4a.proxy.otter.OtterBean
+import moe.matsuri.nb4a.proxy.otter.mappedLink
 import io.nekohasekai.sagernet.fmt.trojan_go.TrojanGoBean
 import io.nekohasekai.sagernet.fmt.trojan_go.buildTrojanGoConfig
 import io.nekohasekai.sagernet.ktx.*
@@ -75,8 +76,11 @@ abstract class BoxInstance(
 
                     is OtterBean -> {
                         initPlugin("otter-plugin")
-                        // the client binary parses the node link itself (import + run)
-                        pluginConfigs[port] = profile.type to bean.link
+                        // The client must dial the loopback dokodemo-door inbound
+                        // created by ConfigBuilder, never the server directly: an
+                        // unprotected socket from the plugin process would enter
+                        // our own TUN and loop through the proxy outbound.
+                        pluginConfigs[port] = profile.type to bean.mappedLink(bean.finalPort)
                     }
 
                     is HysteriaBean -> {
@@ -217,18 +221,18 @@ abstract class BoxInstance(
                         // `connect` imports the node link (pinning the server
                         // certificate next to the config) and starts the client,
                         // which exposes a mixed SOCKS5/HTTP proxy on 127.0.0.1:port.
+                        // `config` is the mapped link: server = 127.0.0.1:<mapping port>.
                         val commands = mutableListOf(
                             initPlugin("otter-plugin").path,
                             "connect",
-                            bean.link,
+                            config,
                             "-o",
                             configFile.absolutePath,
                             "--socks",
                             "127.0.0.1:$port",
                         )
-                        if (bean.disableQuic) {
-                            commands.add("--disable-quic")
-                        }
+                        // The mapping inbound is TCP only, so QUIC cannot be used.
+                        commands.add("--disable-quic")
 
                         processes.start(commands)
                     }

@@ -35,13 +35,16 @@ public class OtterBean extends AbstractBean {
     public Boolean disableQuic;
 
     /**
-     * The otter client connects to the server itself and honours the socks
-     * inbound directly, so do not let ConfigBuilder rewrite the destination
-     * to a local dokodemo-door mapping port.
+     * The otter client must not dial the server directly: while the VPN is up,
+     * sockets created by the plugin process are captured by our own TUN and end
+     * up looping through the proxy outbound. ConfigBuilder therefore points the
+     * client at a loopback dokodemo-door inbound (finalAddress/finalPort) which
+     * forwards to the real server through sing-box's protected direct outbound.
+     * {@code OtterFmt.mappedLink()} rewrites the link accordingly.
      */
     @Override
     public boolean canMapping() {
-        return false;
+        return true;
     }
 
     @Override

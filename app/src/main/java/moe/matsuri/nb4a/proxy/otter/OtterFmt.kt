@@ -44,6 +44,26 @@ fun parseOtter(link: String): OtterBean {
 
 fun OtterBean.toUri(): String = link
 
+/**
+ * Build the link the bundled client should actually dial: the server is replaced
+ * by the loopback dokodemo-door inbound created by ConfigBuilder, while the SNI
+ * and the pinned certificate stay untouched. This keeps the plugin's socket out
+ * of the VPN tunnel (127.0.0.0/8 is never captured) and lets sing-box forward the
+ * stream to the real server with a protected fd.
+ */
+fun OtterBean.mappedLink(port: Int): String {
+    if (port <= 0 || link.isBlank()) return link
+    val body = link.trim().removePrefix("otter://")
+    val payload = body.substringBefore("#").trim()
+    val fragment = body.substringAfter("#", "").trim()
+    val json = JSONObject(decodeInvitation(payload))
+    json.put("server", "127.0.0.1:$port")
+    val encoded = Base64.encodeToString(
+        json.toString().toByteArray(Charsets.UTF_8), Base64.NO_WRAP
+    )
+    return if (fragment.isBlank()) "otter://$encoded" else "otter://$encoded#$fragment"
+}
+
 private fun decodeInvitation(payload: String): String {
     val normalized = payload.replace('-', '+').replace('_', '/')
     val padded = normalized + "=".repeat((4 - normalized.length % 4) % 4)
