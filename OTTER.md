@@ -19,7 +19,8 @@ Otter 使用自定义的 TLS 1.3 + QUIC 分帧协议，没有在 sing-box 中重
 
 ## 使用
 
-1. 安装 `NekoBox-1.4.2-otter-arm64-v8a.apk`（仅 arm64-v8a）。
+1. 安装 `Y-box-1.4.2-ybox-arm64-v8a.apk`（仅 arm64-v8a）。
+   applicationId 为 `moe.ybox`，可与官方 NekoBox（`moe.nb4a`）同时安装、互不影响。
 2. 新建配置 → **Otter**。
 3. 粘贴 `otter-server setup` 输出的 `otter://...` 链接（可从剪贴板一键导入）。
 4. 若网络封锁 UDP，可打开“仅使用 TCP/TLS”。
